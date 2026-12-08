@@ -1,8 +1,6 @@
 # iRMS 위협정보 App
 
-iRMS 위협정보 앱 (placeholder).
-
-공통 AppLayout 셸에 "아직 서비스 하지 않습니다." 메시지만 표시한다. 추후 기능이 구현되면 메인 영역 내용이 채워진다.
+iRMS 위협정보 앱. 지금은 photon-db 의 로그 · 정책 · 룰셋 표를 보고 고치는 화면을 모아 두었다 (BE `log_service`, `/api/log/*`). 규칙은 [CLAUDE.md](CLAUDE.md).
 
 ## 개발
 
