@@ -40,7 +40,7 @@ function Field({ col, value, error, lookups, onChange }: { col: ColumnInfo; valu
   const id = `field-${col.name}`;
   const options = col.lookup ? (lookups[col.lookup] ?? []) : [];
   const name = options.find((l) => String(l.id) === value)?.name;
-  const hint = [col.kind === "md5" ? "32자리 hex" : null, col.max_length && col.kind === "str" ? `${col.max_length}자 이하` : null, col.nullable ? "빈칸 = NULL" : null]
+  const hint = [col.max_length && col.kind === "str" ? `${col.max_length}자 이하` : null, col.nullable ? "빈칸 = NULL" : null]
     .filter(Boolean)
     .join(" · ");
   return (
@@ -63,9 +63,8 @@ function Field({ col, value, error, lookups, onChange }: { col: ColumnInfo; valu
             error={error}
             list={options.length ? `${id}-list` : undefined}
             inputMode={col.kind === "uint" ? "numeric" : undefined}
-            maxLength={col.kind === "md5" ? 32 : (col.max_length ?? undefined)}
+            maxLength={col.max_length ?? undefined}
             onChange={(e) => onChange(e.target.value)}
-            style={col.kind === "md5" ? { fontFamily: "monospace" } : undefined}
           />
           {options.length > 0 && (
             <datalist id={`${id}-list`}>
@@ -191,7 +190,6 @@ export function TablePage() {
       (info?.columns ?? []).map((col) => ({
         key: col.name,
         label: col.label,
-        cellStyle: col.kind === "md5" ? { fontFamily: "monospace" } : undefined,
         render: (r: Row) =>
           col.name === "enable" && canEdit ? (
             <input

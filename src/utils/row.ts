@@ -24,7 +24,6 @@ export function toForm(columns: ColumnInfo[], row?: Row): Record<string, string>
 export function checkCell(col: ColumnInfo, raw: string): string | null {
   if (raw === "") return col.nullable ? null : "값을 넣어 주세요";
   if (col.kind === "str") return col.max_length && raw.length > col.max_length ? `${col.max_length}자 이하로 넣어 주세요` : null;
-  if (col.kind === "md5") return /^[0-9a-fA-F]{32}$/.test(raw) ? null : "32자리 hex 를 넣어 주세요";
   if (col.kind === "bool") return raw === "0" || raw === "1" ? null : "0 또는 1";
   if (col.kind === "uint") {
     if (!/^[0-9]+$/.test(raw)) return "숫자만 넣어 주세요";
@@ -45,7 +44,6 @@ export function formErrors(columns: ColumnInfo[], form: Record<string, string>):
 function toValue(col: ColumnInfo, raw: string): Cell {
   if (raw === "") return null;
   if (col.kind === "uint" || col.kind === "bool") return Number(raw);
-  if (col.kind === "md5") return raw.toLowerCase();
   return raw;
 }
 

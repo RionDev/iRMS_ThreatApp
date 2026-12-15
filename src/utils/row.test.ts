@@ -32,8 +32,6 @@ describe("row", () => {
   it("표가 받는 형식만 본다", () => {
     expect(checkCell(col({ kind: "uint", max: 255 }), "256")).toMatch("0~255");
     expect(checkCell(col({ kind: "uint", max: 255 }), "1a")).toMatch("숫자");
-    expect(checkCell(col({ kind: "md5" }), "0123456789abcdef0123456789ABCDEF")).toBeNull();
-    expect(checkCell(col({ kind: "md5" }), "0123")).toMatch("32자리");
     expect(checkCell(col({ kind: "str", max_length: 5 }), "123456")).toMatch("5자");
     expect(checkCell(col({}), "")).toMatch("값을");
     expect(formErrors(COLS, { format: "", overlay: "", enable: "2", desc: "toolong" })).toEqual({ enable: "0 또는 1", desc: "5자 이하로 넣어 주세요" });
