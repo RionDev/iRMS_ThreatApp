@@ -4,7 +4,8 @@
 
 ## 책임
 
-- 로그 4개 조회, 정책 2개 · 룰셋 10개 조회 · 추가 · 수정 · 삭제, 데몬 정책(250 데몬 3개 NpClusmal · NpRegiMal · NpSigExt) 수정
+- 로그 4개 조회, 정책 2개 · 룰셋 10개 조회 · 추가 · 수정 · 삭제
+- 데몬 정책(250 데몬 3개 NpClusmal · NpRegiMal · NpSigExt)은 패턴 앱 "데몬 관리"(`/pattern/daemons`, BE pattern-service)로 옮겼다 (2026-12-15)
 - 이 화면들은 나중에 성격에 맞는 앱으로 옮긴다(예: 샘플 등록 → 샘플 앱). 다 옮겨 비면 원격 브랜치 `skeleton`(빈 앱 상태, 6ec6eea)으로 되돌리고 common 을 다시 올린다 (2026-12-08 결정)
 
 ## 고유 규칙
@@ -17,7 +18,6 @@
 - 입력 검사는 표가 받는 형식만(`utils/row.ts` — 길이 · 숫자 · 32자리 hex · NULL). 빈칸은 NULL, 0 은 실제 값 0. 실제로 막는 건 BE(400 · 409)
 - 번호 칸은 lookup 이름을 같이 보여 주고, 입력은 목록에서 고르거나 아무 번호나 넣을 수 있다
 - 수정은 바뀐 칸만 보낸다. enable 체크 · 삭제는 확인 창을 거친다(데몬이 건마다 읽어 바로 적용되므로)
-- 데몬 정책 화면(`pages/PoliciesPage`)은 업데이트 앱과 같은 방식 — BE 가 주는 키 명세로 칸을 그리고 `utils/policy.ts` 로 먼저 검사한다. 규칙의 정본은 BE `policy_spec.py`
 - 본문 폭 제한을 풀어 화면 전체를 쓴다(`PageShell` contentMaxWidth none)
 - 로그는 기간을 비우면 BE 가 최근 7일로 본다
 

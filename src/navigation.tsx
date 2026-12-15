@@ -45,11 +45,7 @@ export function useThreatNavItems(): SidebarItem[] {
     if (can(ThreatFeature.LOG_VIEW)) out.push({ label: "로그", icon: logIcon, children: items(LOG_MENU, "/logs", logIcon) });
     if (can(ThreatFeature.RULE_VIEW)) {
       out.push(
-        {
-          label: "정책",
-          icon: policyIcon,
-          children: [...items(POLICY_MENU, "/tables", policyIcon), { label: "데몬 정책", to: "/daemon-policies", icon: policyIcon }],
-        },
+        { label: "정책", icon: policyIcon, children: items(POLICY_MENU, "/tables", policyIcon) },
         { label: "시그니처 제외 룰셋", icon: excludeIcon, children: items(EXCLUDE_MENU, "/tables", excludeIcon) },
         { label: "진단명 변환 룰셋", icon: convertIcon, children: items(CONVERT_MENU, "/tables", convertIcon) },
       );

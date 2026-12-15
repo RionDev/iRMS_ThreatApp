@@ -5,7 +5,6 @@ import { useFeatures } from '@common/hooks/useFeatures';
 import { useAuthStore } from '@common/stores/authStore';
 import { THREAT_APP, ThreatFeature } from './features';
 import { LogPage } from './pages/LogPage';
-import { PoliciesPage } from './pages/PoliciesPage';
 import { TablePage } from './pages/TablePage';
 import { FIRST_LOG, FIRST_TABLE } from './tables';
 
@@ -32,7 +31,6 @@ export function App() {
       <Route path="/signup" element={<SignupPage loginUrl="/threat/login" />} />
       <Route path="/logs/:table" element={<RequireAuth><LogPage /></RequireAuth>} />
       <Route path="/tables/:table" element={<RequireAuth><TablePage /></RequireAuth>} />
-      <Route path="/daemon-policies" element={<RequireAuth><PoliciesPage /></RequireAuth>} />
       <Route path="/" element={<RequireAuth><Home /></RequireAuth>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

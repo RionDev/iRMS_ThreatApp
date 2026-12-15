@@ -1,6 +1,6 @@
 import apiClient from "@common/services/apiClient";
 import type { Page } from "@common/types/pagination";
-import type { DaemonPolicies, LogFilters, Meta, PolicyEdits, Row } from "../types";
+import type { LogFilters, Meta, Row } from "../types";
 
 const BASE = "/api/log";
 
@@ -42,12 +42,4 @@ export async function updateRow(group: "policy" | "ruleset", table: string, id: 
 
 export async function deleteRow(group: "policy" | "ruleset", table: string, id: number): Promise<void> {
   await apiClient.delete(`${path(group, table)}/${id}`);
-}
-
-export async function listDaemonPolicies(): Promise<DaemonPolicies> {
-  return (await apiClient.get(`${BASE}/daemon-policies`)).data;
-}
-
-export async function updateDaemonPolicies(changes: PolicyEdits): Promise<DaemonPolicies> {
-  return (await apiClient.put(`${BASE}/daemon-policies`, { changes })).data;
 }

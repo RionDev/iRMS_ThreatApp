@@ -10,7 +10,7 @@ export const ThreatFeature = {
   LOG_VIEW: "log_view",
   /** 정책·룰셋 조회 (Member~) */
   RULE_VIEW: "rule_view",
-  /** 정책 변경 — 샘플 수집 제외 · 데몬 정책 (Lead~) */
+  /** 정책 변경 — 샘플 수집 제외 (Lead~) */
   POLICY_EDIT: "policy_edit",
   /** 룰셋 변경 (Lead~) */
   RULESET_EDIT: "ruleset_edit",
