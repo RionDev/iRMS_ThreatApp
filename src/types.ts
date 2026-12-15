@@ -21,7 +21,7 @@ export interface TableInfo {
   /** photon-db 표 이름 */
   name: string;
   label: string;
-  group: "log" | "policy" | "ruleset";
+  group: "log" | "ruleset";
   menu: string;
   pk: string;
   unique: string[];

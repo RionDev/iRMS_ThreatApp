@@ -29,17 +29,17 @@ export async function listRows(
   return res.data;
 }
 
-/** group 은 표의 묶음 — 경로가 권한을 가른다 (policies: 정책 변경, rulesets: 룰셋 변경) */
-const path = (group: "policy" | "ruleset", table: string) => `${BASE}/${group === "policy" ? "policies" : "rulesets"}/${table}`;
+/** 룰셋 표 행 변경 (ruleset_edit). 샘플 수집 제외 정책 표는 샘플 앱 · sample-service 로 옮김 */
+const path = (table: string) => `${BASE}/rulesets/${table}`;
 
-export async function createRow(group: "policy" | "ruleset", table: string, body: Record<string, unknown>): Promise<Row> {
-  return (await apiClient.post<Row>(path(group, table), body)).data;
+export async function createRow(table: string, body: Record<string, unknown>): Promise<Row> {
+  return (await apiClient.post<Row>(path(table), body)).data;
 }
 
-export async function updateRow(group: "policy" | "ruleset", table: string, id: number, body: Record<string, unknown>): Promise<Row> {
-  return (await apiClient.put<Row>(`${path(group, table)}/${id}`, body)).data;
+export async function updateRow(table: string, id: number, body: Record<string, unknown>): Promise<Row> {
+  return (await apiClient.put<Row>(`${path(table)}/${id}`, body)).data;
 }
 
-export async function deleteRow(group: "policy" | "ruleset", table: string, id: number): Promise<void> {
-  await apiClient.delete(`${path(group, table)}/${id}`);
+export async function deleteRow(table: string, id: number): Promise<void> {
+  await apiClient.delete(`${path(table)}/${id}`);
 }

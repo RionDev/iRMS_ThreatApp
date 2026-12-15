@@ -1,6 +1,7 @@
 /**
  * 왼쪽 메뉴 순서 · 이름. 화면 하나 = photon-db 표 하나. 칸 정의는 BE meta 가 준다(BE log_service src/tables.py).
  * 이 화면들은 임시로 위협정보 앱에 모아 둔 것 — 나중에 성격에 맞는 앱으로 옮긴다.
+ * (샘플 수집 제외 해시 · 라벨은 2026-12-15 샘플 앱 "수집 제외" 로 옮김)
  */
 export interface MenuTable {
   name: string;
@@ -12,11 +13,6 @@ export const LOG_MENU: MenuTable[] = [
   { name: "log_signature_register_error", label: "시그니처 등록 오류" },
   { name: "log_cluster_ldb_error", label: "LDB 생성 오류" },
   { name: "log_vt_query_count", label: "VT 질의 수" },
-];
-
-export const POLICY_MENU: MenuTable[] = [
-  { name: "policy_sample_exclude_hash", label: "샘플 수집 제외 해시" },
-  { name: "policy_sample_exclude_label", label: "샘플 수집 제외 라벨" },
 ];
 
 export const EXCLUDE_MENU: MenuTable[] = [
@@ -36,4 +32,4 @@ export const CONVERT_MENU: MenuTable[] = [
 ];
 
 export const FIRST_LOG = `/logs/${LOG_MENU[0].name}`;
-export const FIRST_TABLE = `/tables/${POLICY_MENU[0].name}`;
+export const FIRST_TABLE = `/tables/${EXCLUDE_MENU[0].name}`;

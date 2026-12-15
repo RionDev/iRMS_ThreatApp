@@ -17,13 +17,13 @@ import { THREAT_APP, ThreatFeature } from "../features";
 import { useLoadError } from "../hooks/useLoadError";
 import { useMeta } from "../hooks/useMeta";
 import { createRow, deleteRow, listRows, updateRow } from "../services/logService";
-import { CONVERT_MENU, EXCLUDE_MENU, POLICY_MENU } from "../tables";
+import { CONVERT_MENU, EXCLUDE_MENU } from "../tables";
 import type { ColumnInfo, LookupItem, Row, TableInfo } from "../types";
 import { errorMessage, InputError } from "../utils/error";
 import { cellText, editableColumns, formErrors, toBody, toForm } from "../utils/row";
 
 const PAGE_SIZE = 20;
-const MENU = [...POLICY_MENU, ...EXCLUDE_MENU, ...CONVERT_MENU];
+const MENU = [...EXCLUDE_MENU, ...CONVERT_MENU];
 
 const guide = (table: string): GuideConfig => ({
   id: `threat/${table}`,
@@ -85,7 +85,6 @@ function Field({ col, value, error, lookups, onChange }: { col: ColumnInfo; valu
 function RowModal({ info, row, lookups, onClose, onSaved }: { info: TableInfo; row: Row | null; lookups: Record<string, LookupItem[]>; onClose: () => void; onSaved: () => void }) {
   const { theme } = useThemeStore();
   const c = theme.colors;
-  const group = info.group as "policy" | "ruleset";
   const [form, setForm] = useState(() => toForm(info.columns, row ?? undefined));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -99,8 +98,8 @@ function RowModal({ info, row, lookups, onClose, onSaved }: { info: TableInfo; r
     setError(null);
     try {
       if (Object.keys(errors).length > 0) throw new InputError("빨간 칸을 먼저 고쳐 주세요");
-      if (row) await updateRow(group, info.name, Number(row.id), body);
-      else await createRow(group, info.name, body);
+      if (row) await updateRow(info.name, Number(row.id), body);
+      else await createRow(info.name, body);
       onSaved();
     } catch (e) {
       setError(errorMessage(e));
@@ -142,7 +141,7 @@ function RowModal({ info, row, lookups, onClose, onSaved }: { info: TableInfo; r
           confirmLabel="삭제"
           onClose={() => setConfirmDelete(false)}
           onConfirm={async () => {
-            await deleteRow(group, info.name, Number(row.id));
+            await deleteRow(info.name, Number(row.id));
             onSaved();
           }}
         >
@@ -153,7 +152,7 @@ function RowModal({ info, row, lookups, onClose, onSaved }: { info: TableInfo; r
   );
 }
 
-/** 정책 · 룰셋 표 하나 — 조회 · 추가 · 수정 · 삭제. 칸은 BE meta 대로 그린다. */
+/** 룰셋 표 하나 — 조회 · 추가 · 수정 · 삭제. 칸은 BE meta 대로 그린다. */
 export function TablePage() {
   const { table = "" } = useParams();
   const { theme } = useThemeStore();
@@ -163,7 +162,7 @@ export function TablePage() {
   const info = meta?.tables.find((t) => t.name === table);
   const lookups = meta?.lookups ?? {};
   const label = MENU.find((t) => t.name === table)?.label ?? table;
-  const canEdit = info ? can(info.group === "policy" ? ThreatFeature.POLICY_EDIT : ThreatFeature.RULESET_EDIT) : false;
+  const canEdit = info ? can(ThreatFeature.RULESET_EDIT) : false;
 
   const [qText, setQText] = useState("");
   const [filters, setFilters] = useState<Record<string, string | number | undefined>>({});
@@ -271,7 +270,7 @@ export function TablePage() {
           onClose={() => setToggle(null)}
           onConfirm={async () => {
             if (!toggle) return;
-            await updateRow(info.group as "policy" | "ruleset", info.name, Number(toggle.id), { enable: toggle.enable === 1 ? 0 : 1 });
+            await updateRow(info.name, Number(toggle.id), { enable: toggle.enable === 1 ? 0 : 1 });
             await nav.refresh();
           }}
         >

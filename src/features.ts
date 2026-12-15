@@ -8,10 +8,8 @@ export const THREAT_APP = "/threat";
 export const ThreatFeature = {
   /** 로그 조회 (처음 권한 Member~) */
   LOG_VIEW: "log_view",
-  /** 정책·룰셋 조회 (Member~) */
+  /** 룰셋 조회 (Member~) — 키 이름은 옛 "정책·룰셋 조회" 그대로 */
   RULE_VIEW: "rule_view",
-  /** 정책 변경 — 샘플 수집 제외 (Lead~) */
-  POLICY_EDIT: "policy_edit",
   /** 룰셋 변경 (Lead~) */
   RULESET_EDIT: "ruleset_edit",
 } as const;
