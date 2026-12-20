@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ColumnInfo } from "../types";
-import { cellText, checkCell, formErrors, toBody, toForm } from "./row";
+import { checkCell, columnWidths, formErrors, toBody, toForm } from "./row";
 
 const col = (over: Partial<ColumnInfo>): ColumnInfo => ({
   name: "x", kind: "str", label: "x", max_length: null, max: null, nullable: false, lookup: null, readonly: false, default: null, ...over,
@@ -37,11 +37,16 @@ describe("row", () => {
     expect(formErrors(COLS, { format: "", overlay: "", enable: "2", desc: "toolong" })).toEqual({ enable: "0 또는 1", desc: "5자 이하로 넣어 주세요" });
   });
 
-  it("번호 칸은 이름을 같이, NULL 은 NULL 로", () => {
-    const lookups = { format: [{ id: 2, name: "PE64" }] };
-    expect(cellText(COLS[1], 2, lookups)).toBe("2 PE64");
-    expect(cellText(COLS[1], 9, lookups)).toBe("9");
-    expect(cellText(COLS[1], null, lookups)).toBe("NULL");
-    expect(cellText(COLS[2], 0, lookups)).toBe("0");
+  it("짧은 칸은 폭 고정, 글자 칸은 비워 남는 폭을 가져간다", () => {
+    expect(columnWidths(COLS, "id")).toEqual(["90px", "120px", "140px", "100px", undefined]);
+  });
+
+  it("번호 칸은 가장 긴 이름이 들어가는 폭", () => {
+    const lookups = { format: [{ id: 2, name: "PE64" }, { id: 13, name: "MS Office 2003+ (ZIP-BIN)" }] };
+    expect(columnWidths(COLS, "id", lookups)[1]).toBe("240px");
+  });
+
+  it("글자 칸이 없으면 마지막 칸이 남는 폭을 가져간다", () => {
+    expect(columnWidths([col({ name: "query_date", kind: "date" }), col({ name: "query_count", kind: "uint" })], "query_date")).toEqual(["130px", undefined]);
   });
 });
